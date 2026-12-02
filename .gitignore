@@ -6,4 +6,5 @@ bot.log.*
 .pytest_cache/
 .idea/
 reminder.db
+*.pid
 
