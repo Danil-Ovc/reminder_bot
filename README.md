@@ -88,6 +88,11 @@ Telegram-бот для напоминаний на естественном яз
 ```bash
 pytest -v
 ```
+## Демо
+
+Бот работает 24/7: [@Reminder_Project_True_bot](https://t.me/Reminder_Project_True_bot)
+
+Хостинг — Railway, деплой из этого репозитория автоматически по push.
 
 ## Структура проекта
 
