@@ -33,9 +33,83 @@ Telegram-бот для напоминаний на естественном яз
 
 ## Запуск
 
+1. Клонируйте репозиторий:
+
+   ```bash
+   git clone https://github.com/Danil-Ovc/reminder_bot.git
+   cd reminder_bot
+   ```
+
+2. Создайте виртуальное окружение и активируйте его.
+
+   Windows:
+
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Установите зависимости:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Подготовьте файл с токеном. Скопируйте шаблон и впишите свой токен
+   от [@BotFather](https://t.me/BotFather).
+
+   Windows:
+
+   ```bash
+   copy .env.example .env
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+5. Запустите бота:
+
+   ```bash
+   python main.py
+   ```
+
+## Тесты
+
 ```bash
-git clone https://github.com/ваш_ник/reminder_bot.git
-cd reminder_bot
-python -m venv .venv
-.venv\Scripts\activate      # Windows
-pip install -r requirements.txt
+pytest -v
+```
+
+## Структура проекта
+
+```
+main.py       — точка входа, цикл напоминаний, настройка логов
+handlers.py   — обработчики команд Telegram
+parser.py     — разбор фраз в даты (dateparser)
+db.py         — слой работы с SQLite
+scheduler.py  — вычисление следующего срабатывания повторов
+tests/        — юнит-тесты парсера и планировщика
+```
+
+## Что я узнал по пути
+
+- **Баг с `RELATIVE_BASE`:** настройки dateparser фиксировались при импорте модуля,
+  поэтому «через 3 минуты» считалось от времени запуска бота, а не от момента
+  команды. Исправлено: настройки создаются на каждый вызов парсера.
+- **`CallbackQuery` не редактирует сообщения:** в aiogram 3 метод `edit_text` есть
+  у сообщения (`callback_query.message.edit_text`), а не у самого нажатия кнопки.
+  Нашёл по traceback в логах — логирование окупилось в первый же день.
+- **Кодировки на Windows:** логи по умолчанию писались в cp1251 и ломались
+  в редакторах — задал UTF-8 явно в `RotatingFileHandler`.
+- **Чистые функции тестируются легко:** вынес вычисление следующего срабатывания
+  в отдельный модуль без побочных эффектов и покрыл тестами без базы и Telegram.
+
