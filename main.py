@@ -13,8 +13,6 @@ from handlers import router
 
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
-TOKEN = os.getenv("BOT_TOKEN")
-print(f"DEBUG: значение переменной = {TOKEN!r}", flush=True)
 
 # ---------- настройка логов ----------
 logger = logging.getLogger("reminder_bot")
